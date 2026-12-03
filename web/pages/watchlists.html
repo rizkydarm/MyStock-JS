@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Watchlists — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Watchlists</h1>
+          </div>
+          <div class="page-actions">
+            <button id="btn-open-create-wl" class="btn btn-primary p-button p-button-glass-prominent" type="button">+ New Watchlist</button>
+          </div>
+        </div>
+
+        <section class="stack-col">
+          <section class="card card-compact p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">My Watchlists</h2>
+              <span id="wl-count-badge" class="badge badge-neutral">0</span>
+            </div>
+            <div id="wl-sidebar-list" class="wl-group-strip">
+              <div class="empty-state">Loading watchlists...</div>
+            </div>
+          </section>
+
+          <section class="card p-glass-md">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="wl-active-title">Select a Watchlist</h2>
+                <div class="card-meta" id="wl-active-desc"></div>
+              </div>
+              <div class="form-inline" id="wl-header-actions" style="display: none;">
+                <button id="btn-rename-wl" class="btn btn-sm p-button p-button-glass p-button-touch-small" type="button">Rename</button>
+                <button id="btn-delete-wl" class="btn btn-sm btn-danger p-button p-button-glass p-button-destructive p-button-icon-only p-button-touch-small" type="button" aria-label="Delete Watchlist" title="Delete Watchlist">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6"/>
+                    <path d="M14 11v6"/>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <form id="form-add-ticker" class="form-inline" style="margin-bottom: 12px; display: none;">
+              <input id="input-add-ticker" class="p-field p-field-xlarge mono" type="text" placeholder="Tickers (e.g., AAPL, VOO, QQQM)" maxlength="240" required />
+              <button class="btn btn-primary p-button p-button-glass-prominent" type="submit">Add Ticker</button>
+            </form>
+
+            <div id="wl-quotes-container">
+              <div class="empty-state">Select or create a watchlist to inspect quotes.</div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Rename Watchlist Modal -->
+  <div id="wl-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wl-modal-title">
+    <div class="modal-panel p-glass-md">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="card-header">
+        <h3 class="card-title" id="wl-modal-title">Create Watchlist</h3>
+        <button id="wl-modal-close" class="btn btn-sm p-button p-button-glass p-button-touch-small" type="button">Close</button>
+      </div>
+      <form id="wl-modal-form" class="stack-col" style="gap: 10px;">
+        <label>
+          <div class="kpi-label">Watchlist Name</div>
+          <input id="wl-modal-name" class="p-field p-field-xlarge" style="width: 100%;" type="text" required maxlength="64" placeholder="e.g., Core ETFs" />
+        </label>
+        <label>
+          <div class="kpi-label">Description (optional)</div>
+          <input id="wl-modal-desc" class="p-field p-field-xlarge" style="width: 100%;" type="text" maxlength="180" placeholder="Long-term US index &amp; tech leaders" />
+        </label>
+        <div id="wl-modal-symbols-wrap">
+          <label>
+            <div class="kpi-label">Initial US Symbols (comma-separated, optional)</div>
+            <input id="wl-modal-symbols" class="p-field p-field-xlarge mono" style="width: 100%;" type="text" placeholder="SPY, QQQ, AAPL" />
+          </label>
+        </div>
+        <div class="form-inline" style="justify-content: flex-end; margin-top: 6px;">
+          <button id="wl-modal-cancel" class="btn p-button p-button-glass" type="button">Cancel</button>
+          <button class="btn btn-primary p-button p-button-glass-prominent" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/watchlists.js"></script>
+</body>
+</html>

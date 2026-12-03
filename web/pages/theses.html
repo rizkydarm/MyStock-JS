@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Investment Theses — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Investment Theses</h1>
+            <p class="page-subtitle">Read-only thesis lifecycle tracker (<code>theses.db</code>). Managed via your AI agent.</p>
+          </div>
+          <div id="thesis-status-tabs" class="tabs tabs-compact" role="tablist" aria-label="Filter Thesis Status">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-status="">All</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="IDEA">Idea</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="ENTRY_READY">Entry Ready</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="ACTIVE">Active</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status="CLOSED">Closed</button>
+          </div>
+        </div>
+
+        <section class="grid grid-sidebar">
+          <aside class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Theses</h2>
+              <span id="theses-count" class="badge badge-neutral">0</span>
+            </div>
+            <div id="theses-list" class="list-stack">
+              <div class="empty-state">Loading investment theses...</div>
+            </div>
+          </aside>
+
+          <section class="card p-glass-md">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="thesis-title">Select an Investment Thesis</h2>
+                <div class="card-meta" id="thesis-meta"></div>
+              </div>
+              <div id="thesis-badges" class="form-inline"></div>
+            </div>
+
+            <div id="thesis-body">
+              <div class="empty-state">Select a thesis from the left to inspect entry criteria, invalidation triggers, catalysts, and event history.</div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/theses.js"></script>
+</body>
+</html>

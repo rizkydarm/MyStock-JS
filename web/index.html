@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="refresh" content="0; url=/web/pages/dashboard.html" />
+  <title>MyStockApp — US Stocks &amp; ETFs Terminal</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <main class="main-container" style="max-width: 680px; margin-top: 64px;">
+    <div class="card">
+      <h1 class="page-title">MyStockApp Terminal</h1>
+      <p class="page-subtitle">Redirecting to the Dashboard...</p>
+      <p style="margin-top: 16px;">
+        <a class="btn btn-primary" href="/web/pages/dashboard.html">Open Dashboard</a>
+        <a class="btn" href="/web/pages/watchlists.html">Watchlists</a>
+        <a class="btn" href="/web/pages/paper-dca.html">Paper DCA ($100/mo)</a>
+        <a class="btn" href="/web/pages/real-portfolio.html">Real Portfolio Tracker</a>
+      </p>
+    </div>
+  </main>
+  <script>
+    window.location.replace("/web/pages/dashboard.html");
+  </script>
+</body>
+</html>

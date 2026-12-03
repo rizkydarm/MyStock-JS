@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Paper DCA ($100/mo) — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Paper Trading — $100/mo Virtual DCA</h1>
+          </div>
+          <div class="page-actions">
+            <span class="badge badge-paper">Virtual · $0 Start</span>
+            <span id="paper-kill-badge" class="badge badge-neutral">Kill Switch: Checking...</span>
+          </div>
+        </div>
+
+        <section id="paper-kpis" class="kpi-grid">
+          <div class="kpi-tile p-glass-md"><div class="kpi-label">Loading</div><div class="kpi-value">...</div></div>
+        </section>
+
+        <section class="grid grid-split-wide section-gap">
+          <div class="card card-paper p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Virtual Positions (Mark-to-Market)</h2>
+              <span id="paper-config-pill" class="badge badge-neutral">$100/mo · Day 1</span>
+            </div>
+            <div id="paper-positions-wrap">
+              <div class="empty-state">Loading paper DCA positions...</div>
+            </div>
+          </div>
+
+          <div class="card card-paper p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Target &amp; Current Allocation</h2>
+            </div>
+            <div id="paper-alloc-chart" class="chart-box" style="height: 240px;"></div>
+          </div>
+        </section>
+
+        <section class="grid grid-2 section-gap">
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Monthly Contributions &amp; Buys Ledger</h2>
+            </div>
+            <div id="paper-ledger-wrap">
+              <div class="empty-state">Loading contribution &amp; trade history...</div>
+            </div>
+          </div>
+
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Accelerated Historical DCA Replays (P1)</h2>
+            </div>
+            <div id="paper-replays-wrap">
+              <div class="empty-state">Loading replay results...</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/paper-dca.js"></script>
+</body>
+</html>

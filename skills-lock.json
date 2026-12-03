@@ -1,0 +1,1034 @@
+{
+  "version": 2,
+  "skills": {
+    "apple-design": {
+      "source": "dickwu/apple-design-skill",
+      "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "062014578059df4f38873a2469e4ce5a29e4f5625745ff2ee191a9a5d3276efa"
+    },
+    "backtest-expert": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:f62c94ce7fba4e6a5d5f7ea04447d646c1d0d509114c6aa48b46ed0f27c83dda",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "breadth-chart-analyst": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:fb1761940ad5a58ca59d5b46fc413c0354b693d4eeba728fc3d3bd58be942e19",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "breakout-trade-planner": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:f7d9b4d9e16b26a2ff84fdf36266b1bb2efe5a4c517d9d6aa43ba95b8437b56a",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "canslim-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:822d6cfd32407eb0fb2ce351e27a2d54ff5bb4b96503369667125e8b8409ada6",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "data-quality-checker": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:ffd0ecc01eba8d99b51ac780b4539b5b0713857c17c5f4645e64b1919a804938",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "dividend-growth-pullback-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:4773a5a67a3534e2dc58388fa167e889eb5b50b9932e74a96ed1fa036d69402e",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "downtrend-duration-analyzer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:510b54d09b3c3a89182c5da13e0bb83f6331af275a19e966dfec2cf14d70527d",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "drawdown-circuit-breaker": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:e8b5d408bf19578d73d6ac63ccfd96ea3f13caa0212bf5ed3cbc28b446aea21e",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "dual-axis-skill-reviewer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:5b72003cf67afc36acd2235f875e881cf75f2c8596fa7f44722d028faa6fc795",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "earnings-calendar": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:c8062e0250e0c49c25292f90dc633f378d373a08b6c2dad95294d9fccba9325a",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "earnings-trade-analyzer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:233a39282ec8f2d97cc5d8cfd1a9da6923a2b8b73e008eab8c127a3453d3724a",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "economic-calendar-fetcher": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:ade565db66f732eb231e72ac1954f0556f0f309aef1556fb6f42e5aff73da146",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "edge-candidate-agent": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:fc43387b027c58ec6dd67ec7af0717843b62785828c82cbc6bb02d8613ed3347",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "edge-concept-synthesizer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:06ef41090c0af3d12af7a7d7a004ce00a21dc0d63589ce46942c1e2b0ad55de4",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "edge-hint-extractor": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:ecde72d1a077763e20166423576008ed228e1567e3b0f8a63c1c44dbf87aed82",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "edge-pipeline-orchestrator": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:a4d46ea2c234dde3ff6e9c710ca3a45138571876ccc7891bc56d337c68c6c470",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "edge-signal-aggregator": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:e8a0d1d59041fa4ecbc9f150b7e6277765e6f097165a7baf3ef2eb71752e2e29",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "edge-strategy-designer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:7219e536f4e7222c4d689e2c8ae5b4c282cd683969e850d6996b9343b07c8a03",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "edge-strategy-reviewer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:b9235406cf3a1bfa7c34a55043dc46243f66dd4d558e847d4de01fd2c0018fcb",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "exposure-coach": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:2286afa0c9afe6b7eccbb15386e2d755783962d8b708d53ec8fe4967a4d9bc9b",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "finviz-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:0da11a9465b39c1e0561cbdd3ca4ecb06611ca0c22c393be8ae48882b2c3b94f",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "ftd-detector": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:70b9eb0df132cdc2977498a9b06afecd384cd2a4a32809e6d028aef385c5ecb1",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "ibd-distribution-day-monitor": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:667f5d176968c8c88659330de8b14ca99d79584594a82b4ce927826ee2a1cc81",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "institutional-flow-tracker": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:b4e421f0ea66f261fbd9f707d663e18279e9debd96fee9f4b66a40ee2ce6f0ee",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "kanchi-dividend-review-monitor": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:eda3493cc0e47b95c3925edc2e95c108cdfdae1ce496e77665eb71d5bc08b755",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "kanchi-dividend-sop": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:60e5703770bdf5a9885901e4d0b2ab6f9e64d6047aa246001b366787cbbc04c7",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "kanchi-dividend-us-tax-accounting": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:5459f9e528632604e8d7831d3a39afbd3a1493e070fc57e6471478772dfa900b",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "macro-regime-detector": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:76f8ca845f5a35b3fa95b7a9f4dff68e8a7d1460522b55944ffeeabd7d3cb378",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "market-breadth-analyzer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:7a48ee93fc237b451f697663f3f92e0b69264bc071bd899e5448585c4b101f3f",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "market-environment-analysis": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:32e5c741d753ae57fb244e462e16fbc3444bf1ff282321a82ec00e850c5a663c",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "market-top-detector": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:c76a8779efef0c8b6741e194b24eddab9dccc7241267a2cac23f3a38a561c4fa",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "options-strategy-advisor": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:1fdf8194a2be2b231ab3fca6b3b50a2daf1443f1abc1fc88bdafe4e500ee91bd",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "pair-trade-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:5c8a6288c6084d254e1c32a19dc85405aa333b5532a371e05d9edcdc5be5b755",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "parabolic-short-trade-planner": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:9c54645d0bbfe7f9bff58640b817f51ef8a0d96f0eeee8c004c632cee8910291",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "pead-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:7752d8a91b0fd219735ea901438837b7b1ebbbf57c81845b4146ec33e883706d",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "portfolio-manager": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:1493cc4c420c7f79425680734a5ee5ab1126d62cf51ffa39d311e6eae8a42c07",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "position-sizer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:22b1418bdb735946d5ed9ebfedf44bfa2556d2fb3ac67cc0e032228ac70aa328",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "pre-trade-discipline-gate": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:ac89124c9c2421e1f2e4e90a8ab519fca3094047f5fc562c8fc93693f9977fa9",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "scenario-analyzer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:d0017ce1917e1922513fb29583a369af927bc9420219ad966d6a216e243ccd73",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "sector-analyst": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:f9194f4335a60fb14f54d3d021ab6f3a92881af736fe41101bed1d1c3ee9e69b",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "signal-postmortem": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:bfc5a12a97a0453dcf999b173ddd5e23f42f106a5e23cc077b668eb9b41c88a2",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "skill-designer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:17199f316948864558594948c696d2966dcde88a493bde84dd76ef82eb91e94a",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "skill-idea-miner": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:0ca86eb5a338af2bcee864a3fbc6355374a4cdb00bbcc6dde1bfae186d12e110",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "skill-integration-tester": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:ef56c2b2d99583e3409f324ef8538738f1f49d25eb3078e7af3f5ce535b09671",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "stanley-druckenmiller-investment": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:f713d767c9f92ea325beb0a97198ed9c03c772a80fe6b766a6c752a174b5ab9a",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "stockbee-20pct-study": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:62ff52a8c9aad62a8c457849f47650ee0672512119a14f26dc8e6628f5bd9aa2",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "stockbee-episodic-pivot-analyzer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:06a9a179ad941704fa944cf2a7b93bff5217b30480536595ea18d3a762c76eec",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "stockbee-exhaustion-hammer-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:ce997679c6aedc44993acbe7a5acd1c26ce7d0903514cfe3faf69da9e7019848",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "stockbee-momentum-burst-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:4a4ef1957a65d60950d16dad9d481502ff75ed179fd3ad508eb32e1832b31802",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "stockbee-setup-fluency-trainer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:810cb3de5ea37a8d5bf13689dac205b42cb3b4e0f2950d1a90eb1f9046d73b19",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "strategy-pivot-designer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:6fcdc1cdd486119dc96ef5975d4356f75d3a75aa88598c4f341f64b1dfdffc37",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "technical-analyst": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:bc35802e74af0e411a5159d7e981210d669241eb25981116fc8cd6cc8d1d8f6b",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "theme-detector": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:88f4a7e753457b99b76d86ce5d2cd8e1f59494d113528a65f28cb1626147f80b",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "trade-hypothesis-ideator": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:f6dd9278c178d3551830f97ccdb51ba34f82d5764c7cbff4f7244badedbf8b12",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "trade-performance-coach": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:e13d3d6efa5917187a4bba332160185bebec2a85aeb6280979e57e4c53b330ba",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "trader-alerts": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-alerts/SKILL.md",
+      "computedHash": "73e47347042a8f716ed33f67d59f79ab095438c84425a39c9c2a7d40aa99a291"
+    },
+    "trader-analyst": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-analyst/SKILL.md",
+      "computedHash": "fc8bea8873b921538c278bcef8369eb36d4b4353a0efb868dbd955f4944a4dec"
+    },
+    "trader-broker": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-broker/SKILL.md",
+      "computedHash": "70cfa7fad0139411679a54749c1404854d08f49bda50912b24d55d1477e0981f"
+    },
+    "trader-budget": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-budget/SKILL.md",
+      "computedHash": "d9ab917dc235a45e9591daffc4b7e2baec20ec53fc7595d2168b8a0ab21902f7"
+    },
+    "trader-entry": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-entry/SKILL.md",
+      "computedHash": "df7f61f739158509f543b5f45e8740363a138276d44e3d41be8bffbf4479629a"
+    },
+    "trader-exit": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-exit/SKILL.md",
+      "computedHash": "9abe9bb672405dd95887ce4ba3a103e8029f063cb05c4e687eb289a03bda5508"
+    },
+    "trader-memory-core": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:b90d0246c1b0ef613cf92b38f5d4caf2697cca498f3756266fa24ad66e2c3977",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "trader-news": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-news/SKILL.md",
+      "computedHash": "4a8bf78d9f731cc50c33ec85518a336059a88fdcf1f796f548112f37713cae22"
+    },
+    "trader-pelosi": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-pelosi/SKILL.md",
+      "computedHash": "83871cd7cfd1b8d6ddb8a70156791a047443181fba6c13b2861ed2a0c443e894"
+    },
+    "trader-risk": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-risk/SKILL.md",
+      "computedHash": "7cb32b5c1fb5cfd4c2208385c0bd726599db87afe243511921e8360afe23d20d"
+    },
+    "trader-scanner": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-scanner/SKILL.md",
+      "computedHash": "544126ae87853ae035587156dbf912d8146bd1cfc23ceb107aa232229c26540b"
+    },
+    "trader-timemachine": {
+      "source": "Jakeschincariol/day-trader-skill",
+      "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+      "sourceType": "github",
+      "skillPath": "trader-timemachine/SKILL.md",
+      "computedHash": "19eca0ec94a78e2ee29e9ddf9185330269f4b9f1eaa8c0c74e8f19466cf8dc7d"
+    },
+    "trading-skills-navigator": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:9e4fcbfa0f97f6c0fbcc907a175be40791983a9de5c46f01655c4f1ea02a5ff5",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "uptrend-analyzer": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:92571e57d21fe3010d01e569d171dcd4c7339c7d3e3e46c9f1f7c6df061acb12",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "us-market-bubble-detector": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:fa08bd5ba864815b4b1d0a9ec00e38879c427986778dae139af8fb131b8266b7",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "us-stock-analysis": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:003198284433048ae2b6a2ea35369218bcc1c86e86fe3e0fd714571d861ff6be",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "value-dividend-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:44262e892647892856dc0b001ad47baa5a912fad1e9f1b76da164fb0b9728786",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "vcp-screener": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:8cbc2a46d93859e61525b05a22ea12e786c0de3ce617d89458f7461586caa39d",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    },
+    "weekly-performance-digest": {
+      "source": "plugin:tradermonty/claude-trading-skills",
+      "digest": "sha256:a429cb64837fb090e70e13a24c5e2e58ec6b394ee220cdcd834d6d4e784b5f4c",
+      "agents": [
+        "codex",
+        "amp",
+        "antigravity-cli"
+      ],
+      "mode": {
+        "codex": "canonical",
+        "amp": "canonical",
+        "antigravity-cli": "canonical"
+      },
+      "computedHash": ""
+    }
+  }
+}

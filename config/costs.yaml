@@ -1,0 +1,7 @@
+currency: USD
+commission_pct: 0.0
+sec_taf_bps: 0.2
+half_spread_bps: 2.0
+slippage_bps: 3.0
+atr_slippage_frac: 0.0
+notes: Default US equity and ETF transaction cost assumptions (long-only, zero commission, realistic spread and slippage).

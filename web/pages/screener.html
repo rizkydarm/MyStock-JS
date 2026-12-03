@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Screener — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Screener</h1>
+          </div>
+          <div class="page-actions">
+            <input id="screener-search" class="p-field p-field-xlarge" type="search" placeholder="Filter by symbol or sector..." />
+          </div>
+        </div>
+
+        <section class="grid grid-sidebar">
+          <aside class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Screener Runs</h2>
+            </div>
+            <div id="screener-runs-list" class="list-stack">
+              <div class="empty-state">Loading screener history...</div>
+            </div>
+          </aside>
+
+          <section class="card p-glass-md">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="screener-title">Latest Screener Results</h2>
+                <div class="card-meta" id="screener-criteria-summary"></div>
+              </div>
+              <span id="screener-match-count" class="badge badge-neutral">0 matches</span>
+            </div>
+            <div id="screener-table-wrap">
+              <div class="empty-state">Loading screener snapshot...</div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/screener.js"></script>
+</body>
+</html>

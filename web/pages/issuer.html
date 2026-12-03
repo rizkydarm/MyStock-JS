@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Issuer / ETF — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="issuer-heading">Issuer / ETF</h1>
+            <p class="page-subtitle" id="issuer-provenance"></p>
+          </div>
+          <form id="issuer-search-form" class="form-inline">
+            <input id="issuer-symbol-input" class="p-field p-field-xlarge mono" type="text" placeholder="Ticker (e.g., AAPL)" maxlength="12" />
+            <button class="btn btn-primary p-button p-button-glass-prominent" type="submit">Load Symbol</button>
+          </form>
+        </div>
+
+        <section class="kpi-grid" id="issuer-kpis">
+          <div class="kpi-tile p-glass-md"><div class="kpi-label">Loading</div><div class="kpi-value">...</div></div>
+        </section>
+
+        <section class="card p-glass-md section-gap">
+          <div class="card-header">
+            <h2 class="card-title">Price Action &amp; Overlays</h2>
+            <div class="chart-controls">
+              <label class="checkbox-label">
+                <input type="checkbox" id="toggle-sma" checked /> SMA 20 / 50 / 200
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="toggle-bb" /> Bollinger Bands (20, 2)
+              </label>
+            </div>
+          </div>
+          <div class="chart-toolbar-row">
+            <div id="issuer-chart-type-tabs" class="tabs tabs-compact" role="tablist" aria-label="Chart Type">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-chart-type="line">Line</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-chart-type="candlestick">Candlestick</button>
+            </div>
+            <div id="issuer-period-tabs" class="tabs tabs-compact" role="tablist" aria-label="Timeline">
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="1mo">1M</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="3mo">3M</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="6mo">6M</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="ytd">YTD</button>
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-period="1y">1Y</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="3y">3Y</button>
+            </div>
+          </div>
+          <div id="issuer-chart-legend" class="chart-legend-row" aria-label="Chart legend"></div>
+          <div id="issuer-candle-chart" class="chart-box" style="height: 365px;"></div>
+        </section>
+
+        <section class="grid grid-2 section-gap">
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">RSI (14)</h2>
+              <span id="rsi-badge" class="badge badge-neutral">—</span>
+            </div>
+            <div id="issuer-rsi-chart" class="chart-box" style="height: 185px;"></div>
+          </div>
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">MACD (12 / 26 / 9)</h2>
+              <span id="macd-badge" class="badge badge-neutral">—</span>
+            </div>
+            <div id="issuer-macd-chart" class="chart-box" style="height: 185px;"></div>
+          </div>
+        </section>
+
+        <section class="grid grid-3 section-gap">
+          <div class="card p-glass-md">
+            <div class="card-header"><h2 class="card-title" id="issuer-fund-card-title">Fundamentals Snapshot</h2></div>
+            <div id="issuer-fundamentals"></div>
+          </div>
+          <div class="card p-glass-md">
+            <div class="card-header"><h2 class="card-title">Technical Vote &amp; Crossings</h2></div>
+            <div id="issuer-technicals"></div>
+          </div>
+          <div class="card p-glass-md">
+            <div class="card-header"><h2 class="card-title">Risk &amp; Return Profile</h2></div>
+            <div id="issuer-risk"></div>
+          </div>
+        </section>
+
+        <!-- Adaptive ETF Section (shown when quote_type === 'ETF') -->
+        <section id="issuer-etf-section" style="display: none;">
+          <section class="grid grid-2 section-gap">
+            <div class="card p-glass-md">
+              <div class="card-header">
+                <h2 class="card-title">ETF Top Holdings</h2>
+                <span class="badge badge-info">Yahoo Top 10 Scope</span>
+              </div>
+              <div id="issuer-etf-holdings"></div>
+            </div>
+            <div class="card p-glass-md">
+              <div class="card-header"><h2 class="card-title">ETF Sector Weightings</h2></div>
+              <div id="issuer-etf-sector-chart" class="chart-box" style="height: 250px;"></div>
+            </div>
+          </section>
+          <section class="grid grid-2 section-gap">
+            <div class="card p-glass-md">
+              <div class="card-header"><h2 class="card-title">Fund Operations &amp; Returns</h2></div>
+              <div id="issuer-etf-ops"></div>
+            </div>
+            <div class="card p-glass-md">
+              <div class="card-header"><h2 class="card-title">Dividend History</h2></div>
+              <div id="issuer-etf-dividends"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Adaptive Equity Section (shown when quote_type === 'EQUITY') -->
+        <section id="issuer-equity-section" style="display: none;">
+          <section class="grid grid-2 section-gap">
+            <div class="card p-glass-md">
+              <div class="card-header"><h2 class="card-title">Financial Statements Summary</h2></div>
+              <div id="issuer-financials"></div>
+            </div>
+            <div class="card p-glass-md">
+              <div class="card-header"><h2 class="card-title">Earnings, Targets &amp; Dividends</h2></div>
+              <div id="issuer-earnings-dividends"></div>
+            </div>
+          </section>
+          <section class="card p-glass-md section-gap">
+            <div class="card-header">
+              <h2 class="card-title">SEC EDGAR Filings (10-K / 10-Q / 8-K)</h2>
+              <span id="issuer-sec-cik" class="badge badge-neutral">SEC EDGAR</span>
+            </div>
+            <div id="issuer-sec-filings"></div>
+          </section>
+        </section>
+
+        <!-- News & Deterministic Offline Sentiment (Shared) -->
+        <section id="issuer-news-section" class="card p-glass-md">
+          <div class="card-header">
+            <h2 class="card-title">Latest Yahoo Finance News &amp; Sentiment</h2>
+            <span id="issuer-news-sentiment" class="badge badge-neutral">—</span>
+          </div>
+          <div id="issuer-news-list">
+            <div class="empty-state">Loading recent headlines...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/issuer.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime data (keep folder structure & README.md files)
+data/db/*.db
+data/db/*.db-wal
+data/db/*.db-shm
+data/parquet/*.parquet
+data/cache/*
+!data/cache/README.md
+data/artifacts/*
+!data/artifacts/README.md
+
+# OS / editor noise
+.DS_Store
+*.swp
+*.swo

@@ -1,0 +1,1764 @@
+/* ==========================================================================
+ * MyStockApp — iPadOS 26 + Puppertino 2.0.0 Liquid Glass Stylesheet
+ * Consumes self-hosted Puppertino 2.0.0 mobile bundle (.p-glass-md,
+ * .p-glass-sm, .p-button-glass, .p-button-glass-prominent; no snapDOM/glassworks)
+ * + Layer 1-3 tokens from tokens.css.
+ *
+ * - Unified Liquid Glass surfaces across sidebar, mobile menu pill, cards,
+ *   KPI tiles, buttons, modals, drawers, and toasts.
+ * - Neutral Apple dark palette (#000000 canvas, #1c1c1e sidebar & cards).
+ * - Data-first investor UX: left sidebar, tabular numbers, English UI,
+ *   Paper DCA ($100/mo) and Real Portfolio Tracker strictly separated.
+ * ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.48;
+  letter-spacing: var(--tracking-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 1px 5px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pos {
+  color: var(--color-pos);
+}
+
+.neg {
+  color: var(--color-neg);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+ * APP SHELL: iPadOS 26 FLOATING LEFT SIDEBAR (FUNCTIONAL LAYER) + CONTENT
+ * -------------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+#app-nav {
+  flex-shrink: 0;
+}
+
+/* Floating Inset iPadOS 26 Sidebar (Puppertino Liquid Glass) */
+.sidebar {
+  position: fixed;
+  top: var(--sidebar-inset);
+  left: var(--sidebar-inset);
+  bottom: var(--sidebar-inset);
+  width: var(--sidebar-w);
+  background: var(--glass-sidebar-bg);
+  -webkit-backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-rim), var(--glass-shadow-sidebar);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  overflow: hidden;
+  transition: width var(--transition-ui), border-radius var(--transition-ui);
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: calc(var(--sidebar-w) + (var(--sidebar-inset) * 2));
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left var(--transition-ui);
+}
+
+.main-container {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max-w);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+/* Collapsed Sidebar Rail (iPadOS Compact Floating Rail) */
+body.sidebar-collapsed .sidebar {
+  width: var(--sidebar-collapsed-w);
+}
+
+body.sidebar-collapsed .app-main {
+  margin-left: calc(var(--sidebar-collapsed-w) + (var(--sidebar-inset) * 2));
+}
+
+body.sidebar-collapsed .brand-text,
+body.sidebar-collapsed .nav-group-label,
+body.sidebar-collapsed .nav-label,
+body.sidebar-collapsed .nav-tag,
+body.sidebar-collapsed .utility-label,
+body.sidebar-collapsed .sidebar-status-row,
+body.sidebar-collapsed #btn-theme-toggle {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+body.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding: 0;
+}
+
+body.sidebar-collapsed .sidebar-utility-row {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Sidebar Brand */
+.sidebar-brand {
+  height: 58px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+
+.sidebar-brand:hover {
+  text-decoration: none;
+  background: var(--bg-hover);
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+/* Sidebar Navigation Groups (iPadOS Inset List Style) */
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px;
+  overscroll-behavior: contain;
+}
+
+.nav-group {
+  margin-bottom: 16px;
+}
+
+.nav-group:last-child {
+  margin-bottom: 0;
+}
+
+.nav-group-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted);
+  padding: 0 12px 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--nav-item-h);
+  padding: 0 12px;
+  margin-bottom: 3px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--transition-fast), color var(--transition-fast), transform 100ms var(--ease-press);
+}
+
+.nav-link:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-link:active {
+  transform: scale(0.975);
+}
+
+.nav-link.active {
+  background: var(--bg-active);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.nav-link.nav-paper.active {
+  background: var(--color-paper-bg);
+  color: var(--color-paper);
+}
+
+.nav-link.nav-real.active {
+  background: var(--color-real-bg);
+  color: var(--color-real);
+}
+
+.nav-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-paper-border);
+  background: var(--color-paper-bg);
+  color: var(--color-paper);
+}
+
+.nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nav-dot-paper {
+  background: var(--color-paper);
+}
+
+.nav-dot-real {
+  background: var(--color-real);
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-status-row {
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.sidebar-utility-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.utility-btn {
+  --p-button-height: 34px;
+  --p-button-padding-x: 10px;
+  --p-button-font-size: var(--text-xs);
+  --p-button-font-weight: 550;
+  --p-button-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 550;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform 100ms var(--ease-press);
+}
+
+.utility-btn:not(.p-button) {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.utility-btn:not(.p-button):hover {
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+}
+
+.utility-btn:active {
+  transform: scale(0.96);
+}
+
+.utility-btn-grow {
+  flex: 1;
+}
+
+/* Compact / Mobile Floating Sidebar Toggle Pill (Puppertino Liquid Glass) */
+.mobile-menu-fab {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-sidebar-bg);
+  -webkit-backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  box-shadow: var(--glass-rim), var(--glass-shadow-toast);
+  color: var(--text-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 100ms var(--ease-press), opacity var(--transition-fast);
+}
+
+.mobile-menu-fab:active {
+  transform: scale(0.94);
+}
+
+.mobile-menu-fab:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+body.sidebar-mobile-open .mobile-menu-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-backdrop);
+  z-index: 38;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-ui), visibility var(--transition-ui);
+}
+
+/* --------------------------------------------------------------------------
+ * PAGE HEADER & CONTEXT STRIP (CONTENT LAYER — OPAQUE)
+ * -------------------------------------------------------------------------- */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+ * KPI STRIP (PUPPERTINO LIQUID GLASS, TABULAR NUMBERS)
+ * -------------------------------------------------------------------------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.kpi-tile {
+  background: var(--glass-card-bg);
+  -webkit-backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(24px);
+  backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--glass-rim), var(--card-shadow);
+  padding: 12px 14px;
+}
+
+.kpi-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-kpi);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.kpi-value-sm {
+  font-size: var(--text-md);
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-body);
+}
+
+.kpi-sub {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------------------------------
+ * LIQUID GLASS CARDS & GRIDS (PUPPERTINO 2.0.0)
+ * -------------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-split-wide {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+}
+
+.grid-sidebar {
+  grid-template-columns: 264px minmax(0, 1fr);
+  align-items: start;
+}
+
+.section-gap {
+  margin-bottom: var(--space-4);
+}
+
+.stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card {
+  background: var(--card-bg);
+  -webkit-backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(24px);
+  backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--glass-rim), var(--card-shadow);
+  padding: var(--card-pad);
+  min-width: 0;
+}
+
+.card-compact {
+  padding: 12px var(--card-pad);
+}
+
+.card-compact .card-header {
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+}
+
+.wl-group-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wl-group-pill {
+  --p-button-height: 34px;
+  --p-button-padding-x: 13px;
+  --p-button-font-size: var(--text-sm);
+  --p-button-font-weight: 550;
+  --p-button-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.wl-group-pill.active {
+  background: var(--bg-active);
+  color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary-border), var(--glass-rim);
+  font-weight: 600;
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: 11px;
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: var(--tracking-title);
+  color: var(--text-primary);
+}
+
+.card-subtitle-h3 {
+  margin: 14px 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-secondary);
+}
+
+.card-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.card-actions-row {
+  margin-top: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+ * BADGES, PILL BUTTONS, INPUTS & iPadOS SEGMENTED CONTROL
+ * -------------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-caption);
+  line-height: 1.35;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.badge-neutral {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.badge-info {
+  background: var(--accent-primary-bg);
+  border-color: var(--accent-primary-border);
+  color: var(--accent-primary);
+}
+
+.badge-pos {
+  background: var(--color-pos-bg);
+  border-color: var(--color-pos-border);
+  color: var(--color-pos);
+}
+
+.badge-neg {
+  background: var(--color-neg-bg);
+  border-color: var(--color-neg-border);
+  color: var(--color-neg);
+}
+
+.badge-paper {
+  background: var(--color-paper-bg);
+  border-color: var(--color-paper-border);
+  color: var(--color-paper);
+}
+
+.badge-real {
+  background: var(--color-real-bg);
+  border-color: var(--color-real-border);
+  color: var(--color-real);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 550;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 100ms var(--ease-press), opacity var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Puppertino 2.0.0 Glass Button Integration */
+.btn.p-button {
+  --p-button-height: var(--btn-height);
+  --p-button-padding-x: 15px;
+  --p-button-font-size: var(--text-sm);
+  --p-button-font-weight: 550;
+  --p-button-radius: var(--radius-pill);
+  --p-button-icon-size: 15px;
+}
+
+.btn.btn-sm.p-button,
+.btn.p-button.p-button-touch-small {
+  --p-button-height: var(--btn-height-sm);
+  --p-button-padding-x: 12px;
+  --p-button-font-size: var(--text-xs);
+  --p-button-icon-size: 13px;
+}
+
+.btn.p-button-glass-prominent {
+  --p-button-glass-accent: var(--accent-primary);
+}
+
+.btn.p-button-icon-only,
+.utility-btn.p-button-icon-only {
+  width: var(--p-button-height, var(--btn-height));
+  padding: 0;
+}
+
+.btn.btn-sm.p-button-icon-only {
+  width: var(--btn-height-sm);
+  height: var(--btn-height-sm);
+  --p-button-icon-size: 14px;
+}
+
+/* Preserve outline SVG icons inside Puppertino .p-button (overrides Puppertino fill: currentColor) */
+.p-button > svg.nav-icon,
+.p-button > svg[fill="none"],
+.utility-btn.p-button > svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Fallback for plain .btn without Puppertino .p-button class */
+.btn:not(.p-button) {
+  height: var(--btn-height);
+  padding: 0 15px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.btn:not(.p-button):hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: scale(0.965);
+}
+
+.btn-sm:not(.p-button) {
+  height: var(--btn-height-sm);
+  padding: 0 12px;
+  font-size: var(--text-xs);
+}
+
+.btn-primary:not(.p-button) {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.btn-primary:not(.p-button):hover {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-danger:not(.p-button) {
+  background: var(--bg-surface);
+  border-color: var(--color-neg-border);
+  color: var(--color-neg);
+}
+
+.btn-danger:not(.p-button):hover {
+  background: var(--color-neg-bg);
+  border-color: var(--color-neg);
+}
+
+/* Prevent Puppertino 44px touch target pseudo-element from overlapping adjacent table rows on desktop */
+@media (pointer: fine) {
+  .data-table td .p-button-glass::after,
+  .data-table td .p-button-glass-prominent::after {
+    height: 100%;
+  }
+}
+
+/* Puppertino 2.0.0 Text Fields & Dropdowns */
+.p-field {
+  --p-field-height: var(--input-height);
+  --p-field-font: var(--text-sm);
+  --p-field-pad: 12px;
+  --p-field-radius: var(--radius-sm);
+  min-width: 0;
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+
+.p-field.mono {
+  font-family: var(--font-mono);
+}
+
+.p-select {
+  max-width: 100%;
+}
+
+.p-select > select {
+  height: var(--input-height);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  padding: 0 30px 0 12px;
+}
+
+.p-select > select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+#input-add-ticker {
+  flex: 1 1 260px;
+  min-width: 240px;
+}
+
+.p-field:focus-visible,
+.p-select > select:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.tab-btn:focus-visible,
+.list-item-btn:focus-visible,
+.utility-btn:focus-visible,
+.citation-chip:focus-visible,
+.drag-handle-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.chart-controls .p-select > select,
+.p-select > #dash-watchlist-select {
+  height: var(--btn-height-sm);
+  line-height: 1.2;
+  max-width: 260px;
+}
+
+.chart-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--accent-primary);
+  width: 16px;
+  height: 16px;
+}
+
+/* iPadOS 26 Capsule Segmented Control (aligned with Puppertino Touch Track & Pill) */
+.tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: var(--space-4);
+  background: var(--p-segmented-touch-track, var(--bg-subtle));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: var(--radius-pill);
+  background: var(--p-segmented-touch-pill, var(--bg-surface));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+}
+
+.tab-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 7px 16px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--transition-fast), transform 100ms var(--ease-press);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn:active {
+  transform: scale(0.97);
+}
+
+.tab-btn.active {
+  color: var(--text-primary);
+  font-weight: 550;
+}
+
+/* Fallback active surface if JS indicator has not initialized yet */
+.tabs:not([data-fluid-segmented="ready"]) .tab-btn.active {
+  background: var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tabs.tabs-compact {
+  margin-bottom: 0;
+  padding: 2px;
+}
+
+.tabs.tabs-compact .tab-indicator {
+  top: 2px;
+  height: calc(100% - 4px);
+}
+
+.tabs.tabs-compact .tab-btn {
+  padding: 5px 10px;
+  font-size: var(--text-xs);
+}
+
+/* --------------------------------------------------------------------------
+ * DATA TABLES (HIGH-CONTRAST, TABULAR NUMBERS INSIDE GLASS CARDS)
+ * -------------------------------------------------------------------------- */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+  background: transparent;
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  background: var(--table-head-bg);
+  text-align: left;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--text-muted);
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border-default);
+  white-space: nowrap;
+}
+
+.drag-handle-col {
+  width: 34px;
+  padding: 6px 4px 6px 6px !important;
+  text-align: center;
+}
+
+.drag-handle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.drag-handle-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.drag-handle-btn:active {
+  cursor: grabbing;
+}
+
+.data-table tbody tr.is-dragging {
+  opacity: 0.45;
+  background: var(--bg-active);
+}
+
+.data-table tbody tr.drag-over-before td {
+  box-shadow: inset 0 2px 0 var(--accent-primary);
+}
+
+.data-table tbody tr.drag-over-after td {
+  box-shadow: inset 0 -2px 0 var(--accent-primary);
+}
+
+.data-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--table-border);
+  vertical-align: middle;
+  color: var(--text-primary);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: var(--table-row-hover);
+}
+
+.data-table th.num,
+.data-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-table.kv-table td.num {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+ * INSET LIST SELECTORS, OPAQUE CHARTS, MARKDOWN & CITATIONS
+ * -------------------------------------------------------------------------- */
+.list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.list-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform 100ms var(--ease-press);
+}
+
+.list-item-btn:hover {
+  border-color: var(--border-default);
+  background: var(--bg-hover);
+}
+
+.list-item-btn:active {
+  transform: scale(0.985);
+}
+
+.list-item-btn.active {
+  border-color: var(--accent-primary-border);
+  background: var(--bg-active);
+}
+
+/* Chart Container — Strictly Opaque, Never Liquid Glass */
+.chart-box {
+  position: relative;
+  width: 100%;
+  background: var(--chart-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.chart-trend-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: 8px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.chart-trend-summary .mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-trend-summary > strong.mono,
+.chart-trend-summary > .mono:first-child {
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.chart-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.markdown-body {
+  font-size: var(--text-md);
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  font-family: var(--font-display);
+  margin: 18px 0 8px;
+  font-weight: 650;
+  letter-spacing: var(--tracking-title);
+}
+
+.markdown-body h1 {
+  font-size: 20px;
+}
+
+.markdown-body h2 {
+  font-size: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 5px;
+}
+
+.markdown-body h3 {
+  font-size: 14.5px;
+}
+
+.markdown-body p {
+  margin: 0 0 11px;
+}
+
+.markdown-body ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.citation-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-primary-border);
+  background: var(--accent-primary-bg);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--transition-fast), transform 100ms var(--ease-press);
+}
+
+.citation-chip:hover {
+  border-color: var(--accent-primary);
+}
+
+.citation-chip:active {
+  transform: scale(0.94);
+}
+
+.citation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.citation-item {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: var(--text-sm);
+}
+
+.citation-item.highlighted {
+  border-color: var(--accent-primary);
+  border-left: 3px solid var(--accent-primary);
+  background: var(--bg-active);
+}
+
+.item-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+/* --------------------------------------------------------------------------
+ * ALERTS, EMPTY STATES, SHEETS, MODALS, DRAWERS, TOASTS & DISCLAIMER FOOTER
+ * -------------------------------------------------------------------------- */
+.empty-state {
+  padding: 22px 16px;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.alert {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+}
+
+.alert-warn {
+  background: var(--color-warn-bg);
+  border-color: var(--color-warn-border);
+  color: var(--color-warn);
+}
+
+.alert-error {
+  background: var(--color-neg-bg);
+  border-color: var(--color-neg-border);
+  color: var(--color-neg);
+}
+
+/* Sheet Grabber Affordance (iPadOS / iOS Sheet Drag Handle) */
+.sheet-grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  margin: 0 auto 12px;
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet-grabber:active {
+  cursor: grabbing;
+}
+
+/* Functional Layer #3: iPadOS Form Sheet Modal & Trailing Inspector Drawer */
+.modal-backdrop,
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-backdrop);
+  display: flex;
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-ui), visibility var(--transition-ui);
+}
+
+.modal-backdrop {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.drawer-backdrop {
+  justify-content: flex-end;
+  padding: 12px;
+}
+
+.modal-backdrop.open,
+.drawer-backdrop.open,
+.modal-backdrop.is-animating,
+.drawer-backdrop.is-animating {
+  visibility: visible;
+}
+
+.modal-backdrop.open,
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 460px;
+  background: var(--glass-sheet-bg);
+  -webkit-backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--glass-rim), var(--glass-shadow-sheet);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  transform: translate3d(0, 18px, 0) scale(0.97);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: transform var(--transition-sheet), opacity var(--transition-ui);
+}
+
+.modal-backdrop.open .modal-panel {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
+.drawer-panel {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--glass-sheet-bg);
+  -webkit-backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(var(--p-material-blur, 30px));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--glass-rim), var(--glass-shadow-sheet);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  transform: translate3d(108%, 0, 0);
+  will-change: transform;
+  transition: transform var(--transition-sheet);
+}
+
+.drawer-backdrop.open .drawer-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Disable CSS transition while JS spring / 1:1 drag actively owns the transform */
+.is-fluid-driven {
+  transition: none !important;
+}
+
+/* Floating iPadOS HUD Toasts (Puppertino Liquid Glass) */
+.toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-toast-bg);
+  -webkit-backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(24px);
+  backdrop-filter: saturate(var(--p-material-saturate, 180%)) blur(24px);
+  box-shadow: var(--glass-rim), var(--glass-shadow-toast);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 550;
+  will-change: transform, opacity;
+}
+
+.toast-ok {
+  border-color: var(--color-pos-border);
+}
+
+.toast-err {
+  border-color: var(--color-neg-border);
+  color: var(--color-neg);
+}
+
+/* --------------------------------------------------------------------------
+ * RESPONSIVE BREAKPOINTS (iPadOS Portrait / Split View / Compact)
+ * -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .grid-split-wide,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .mobile-menu-fab {
+    display: inline-flex;
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top, 12px));
+    left: 12px;
+    z-index: 36;
+  }
+
+  .sidebar {
+    top: 10px;
+    left: 10px;
+    bottom: 10px;
+    width: min(276px, calc(100vw - 36px));
+    transform: translate3d(calc(-100% - 20px), 0, 0);
+    transition: transform var(--transition-sheet);
+    will-change: transform;
+  }
+
+  .sidebar #btn-sidebar-collapse {
+    display: none !important;
+  }
+
+  body.sidebar-collapsed .sidebar {
+    width: min(276px, calc(100vw - 36px));
+  }
+
+  body.sidebar-collapsed .brand-text,
+  body.sidebar-collapsed .nav-group-label,
+  body.sidebar-collapsed .nav-label,
+  body.sidebar-collapsed .nav-tag,
+  body.sidebar-collapsed .utility-label {
+    display: revert;
+  }
+
+  body.sidebar-collapsed #btn-theme-toggle {
+    display: inline-flex;
+  }
+
+  body.sidebar-collapsed .sidebar-status-row {
+    display: flex;
+  }
+
+  body.sidebar-collapsed .sidebar-brand,
+  body.sidebar-collapsed .nav-link {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  body.sidebar-collapsed .sidebar-utility-row {
+    flex-direction: row;
+  }
+
+  body.sidebar-mobile-open .sidebar {
+    transform: translate3d(0, 0, 0);
+  }
+
+  body.sidebar-mobile-open .sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .app-main,
+  body.sidebar-collapsed .app-main {
+    margin-left: 0;
+  }
+
+  .main-container {
+    padding: calc(64px + env(safe-area-inset-top, 0px)) 14px 28px;
+  }
+
+  .grid-2,
+  .grid-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .card-header {
+    align-items: flex-start;
+  }
+
+  .chart-controls,
+  .chart-toolbar-row {
+    width: 100%;
+    gap: var(--space-2);
+  }
+
+  /* Compact iPadOS / Mobile Bottom-Sheet Presentation for Modals */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .modal-panel {
+    max-width: 100%;
+    border-radius: var(--radius-sheet);
+    padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+  }
+
+  .drawer-backdrop {
+    padding: 8px;
+  }
+
+  .drawer-panel {
+    max-width: 100%;
+  }
+
+  /* Touch-friendly 44pt targets on compact viewports (Apple HIG Accessibility) */
+  .nav-link,
+  .utility-btn,
+  .btn:not(.btn-sm),
+  .p-field,
+  .p-select > select,
+  .tab-btn {
+    min-height: 44px;
+    --p-field-height: 44px;
+  }
+
+  .tabs.tabs-compact .tab-btn {
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+
+  .utility-btn {
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chart-controls,
+  .chart-toolbar-row,
+  .form-inline {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .chart-controls .p-select,
+  .chart-controls .p-select > select,
+  .p-select > #dash-watchlist-select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .chart-toolbar-row .p-select,
+  .form-inline .p-select,
+  .form-inline .p-field,
+  #input-add-ticker {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tabs.tabs-compact .tab-btn {
+    padding: 6px 8px;
+  }
+}
+
+@media (pointer: coarse) {
+  .drag-handle-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+
+  .nav-link,
+  .btn:not(.btn-sm),
+  .p-field,
+  .p-select > select,
+  .utility-btn,
+  .tab-btn {
+    min-height: 44px;
+    --p-field-height: 44px;
+  }
+
+  .utility-btn {
+    min-width: 44px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    min-width: 44px;
+  }
+
+  .tab-btn {
+    padding: 10px 16px;
+  }
+
+  .tabs.tabs-compact .tab-btn {
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * MANDATORY ACCESSIBILITY FALLBACKS (Apple HIG Liquid Glass & Fluid Motion)
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sidebar,
+  .app-main,
+  .mobile-menu-fab,
+  .modal-panel,
+  .drawer-panel,
+  .tab-indicator {
+    transition: opacity 150ms ease !important;
+  }
+
+  .btn:active,
+  .utility-btn:active,
+  .mobile-menu-fab:active,
+  .nav-link:active,
+  .list-item-btn:active,
+  .tab-btn:active,
+  .citation-chip:active {
+    transform: none !important;
+  }
+
+  .modal-panel {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .sidebar,
+  .mobile-menu-fab,
+  .modal-panel,
+  .drawer-panel,
+  .toast,
+  .card,
+  .kpi-tile,
+  .p-glass-sm,
+  .p-glass-md,
+  .p-glass-lg,
+  .p-button-glass,
+  .p-button-glass-prominent,
+  .p-material,
+  .p-material-thick,
+  .p-material-ultrathick,
+  .p-material-medium,
+  .p-material-thin,
+  .p-material-ultrathin,
+  .p-material-chrome,
+  .p-material-chrome-touch {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .sidebar,
+  .mobile-menu-fab {
+    background: var(--bg-sidebar-opaque) !important;
+  }
+
+  .modal-panel,
+  .drawer-panel,
+  .toast,
+  .card,
+  .kpi-tile {
+    background: var(--bg-surface) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .sidebar,
+  .mobile-menu-fab {
+    background: var(--bg-sidebar-opaque);
+    border-color: var(--border-strong);
+  }
+
+  .modal-panel,
+  .drawer-panel,
+  .toast,
+  .card,
+  .kpi-tile {
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-strong);
+  }
+
+  .btn,
+  .p-field,
+  .p-select > select {
+    border-color: var(--border-strong);
+  }
+}

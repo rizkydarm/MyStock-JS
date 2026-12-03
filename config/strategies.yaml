@@ -1,0 +1,95 @@
+strategies:
+  buy_and_hold:
+    name: Buy and Hold
+    description: Equal-weight or target-weight passive long-only allocation held across the evaluation window.
+    strategy_type: rule
+    default_symbols:
+      - SPY
+    rebalance_frequency: never
+    params:
+      target_weights:
+        SPY: 1.0
+    risk_limits:
+      max_position_weight: 1.0
+      max_sector_weight: 1.0
+
+  sma_crossover:
+    name: SMA Crossover
+    description: Long-only trend-following strategy entering when fast SMA exceeds slow SMA.
+    strategy_type: rule
+    default_symbols:
+      - AAPL
+      - MSFT
+      - SPY
+    rebalance_frequency: daily
+    params:
+      fast_window: 20
+      slow_window: 50
+    risk_limits:
+      max_position_weight: 0.35
+      max_sector_weight: 0.60
+
+  rsi_mean_reversion:
+    name: RSI Mean Reversion
+    description: Long-only pullback strategy entering when Wilder RSI(14) drops below oversold threshold and exiting above exit threshold.
+    strategy_type: rule
+    default_symbols:
+      - AAPL
+      - MSFT
+      - NVDA
+      - SPY
+    rebalance_frequency: daily
+    params:
+      rsi_period: 14
+      entry_rsi: 30.0
+      exit_rsi: 55.0
+    risk_limits:
+      max_position_weight: 0.35
+      max_sector_weight: 0.60
+
+  dual_momentum_etf:
+    name: Dual Momentum ETF Rotation
+    description: Monthly long-only rotation across US equity and defensive Treasury/Gold ETFs based on trailing relative and absolute momentum.
+    strategy_type: rule
+    default_symbols:
+      - SPY
+      - QQQ
+      - IWM
+      - TLT
+      - GLD
+    defensive_symbol: TLT
+    rebalance_frequency: monthly
+    params:
+      lookback_sessions: 126
+      top_n: 2
+    risk_limits:
+      max_position_weight: 0.60
+      max_sector_weight: 1.0
+
+  ml_gbm_walkforward:
+    name: ML Walk-Forward Cross-Sectional Ranker
+    description: P1 gradient-boosted walk-forward return ranker compared against Ridge baseline over purged NYSE splits.
+    strategy_type: ml
+    default_symbols:
+      - AAPL
+      - MSFT
+      - NVDA
+      - GOOGL
+      - AMZN
+      - META
+      - JPM
+      - LLY
+      - XOM
+      - SPY
+    rebalance_frequency: weekly
+    params:
+      horizon_sessions: 5
+      top_quantile: 0.3
+      n_splits: 5
+      train_sessions: 504
+      val_sessions: 126
+      purge_sessions: 5
+      embargo_sessions: 2
+    risk_limits:
+      max_position_weight: 0.30
+      max_sector_weight: 0.50

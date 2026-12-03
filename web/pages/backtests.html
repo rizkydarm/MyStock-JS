@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Backtests &amp; ML Lab — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Backtests &amp; Strategy Lab</h1>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Validation Views">
+          <button id="tab-btn-backtests" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-panel-backtests">Backtest Reports</button>
+          <button id="tab-btn-ml" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-panel-ml">P1 ML Strategy Lab Runs</button>
+        </div>
+
+        <!-- Backtests Tab -->
+        <div id="tab-panel-backtests">
+          <section class="grid grid-sidebar">
+            <aside class="card p-glass-md">
+              <div class="card-header">
+                <h2 class="card-title">Backtest Runs</h2>
+                <span id="bt-count" class="badge badge-neutral">0</span>
+              </div>
+              <div id="bt-run-list" class="list-stack">
+                <div class="empty-state">Loading backtest runs...</div>
+              </div>
+            </aside>
+
+            <section class="stack-col">
+              <div class="card p-glass-md">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" id="bt-title">Select a Backtest Run</h2>
+                    <div class="card-meta" id="bt-meta"></div>
+                  </div>
+                  <div id="bt-badges" class="form-inline"></div>
+                </div>
+
+                <div id="bt-warnings"></div>
+                <div id="bt-kpis" class="kpi-grid"></div>
+
+                <h3 class="card-subtitle-h3">Equity Curve vs Baselines (SPY / QQQ / Buy &amp; Hold)</h3>
+                <div id="bt-equity-chart" class="chart-box" style="height: 295px; margin-bottom: 14px;"></div>
+
+                <h3 class="card-subtitle-h3">Drawdown (%)</h3>
+                <div id="bt-dd-chart" class="chart-box" style="height: 195px;"></div>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="card p-glass-md">
+                  <div class="card-header"><h2 class="card-title">Validation &amp; Overfitting Controls</h2></div>
+                  <div id="bt-validation-box"></div>
+                </div>
+                <div class="card p-glass-md">
+                  <div class="card-header"><h2 class="card-title">US Cost &amp; Slippage Assumptions</h2></div>
+                  <div id="bt-costs-box"></div>
+                </div>
+              </div>
+
+              <div class="card p-glass-md">
+                <div class="card-header">
+                  <h2 class="card-title">Executed Trades</h2>
+                  <span id="bt-trade-count" class="badge badge-neutral">0 trades</span>
+                </div>
+                <div id="bt-trades-table"></div>
+              </div>
+            </section>
+          </section>
+        </div>
+
+        <!-- P1 ML Lab Tab -->
+        <div id="tab-panel-ml" style="display: none;">
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">P1 ML Strategy Lab Runs (Triple-Barrier + Walk-Forward + Colab)</h2>
+              <span id="ml-count" class="badge badge-neutral">0 runs</span>
+            </div>
+            <div id="ml-runs-body">
+              <div class="empty-state">Loading ML Lab runs...</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/backtests.js"></script>
+</body>
+</html>

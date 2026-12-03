@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Real Portfolio Tracker — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Real Portfolio Tracker</h1>
+          </div>
+          <div class="page-actions">
+            <span class="badge badge-real">Real Holdings</span>
+          </div>
+        </div>
+
+        <section id="real-kpis" class="kpi-grid">
+          <div class="kpi-tile p-glass-md"><div class="kpi-label">Loading</div><div class="kpi-value">...</div></div>
+        </section>
+
+        <section class="card card-real p-glass-md section-gap">
+          <div class="card-header">
+            <h2 class="card-title">Current Holdings (USD)</h2>
+            <span id="real-holdings-count" class="badge badge-real">0 positions</span>
+          </div>
+          <div id="real-holdings-wrap">
+            <div class="empty-state">Loading real holdings...</div>
+          </div>
+        </section>
+
+        <section class="grid grid-2 section-gap">
+          <div class="card p-glass-md">
+            <div class="card-header"><h2 class="card-title">Allocation by Ticker</h2></div>
+            <div id="real-ticker-alloc-chart" class="chart-box" style="height: 240px;"></div>
+          </div>
+          <div class="card p-glass-md">
+            <div class="card-header"><h2 class="card-title">Sector Exposure (GICS)</h2></div>
+            <div id="real-sector-alloc-chart" class="chart-box" style="height: 240px;"></div>
+          </div>
+        </section>
+
+        <section class="grid grid-2">
+          <div class="card p-glass-md">
+            <div class="card-header"><h2 class="card-title">Portfolio Risk Analytics (VaR / Sharpe / HHI)</h2></div>
+            <div id="real-risk-wrap"></div>
+          </div>
+          <div class="card p-glass-md">
+            <div class="card-header"><h2 class="card-title">Realised P&amp;L History (Closed Sales)</h2></div>
+            <div id="real-sales-wrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/real-portfolio.js"></script>
+</body>
+</html>

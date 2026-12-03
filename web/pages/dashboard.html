@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dashboard — MyStockApp</title>
+  <script>(function(){try{if(localStorage.getItem("mystock_theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.dataset.pTheme="darkmode";document.documentElement.classList.add("p-dark-mode");}}catch(e){}})();</script>
+  <link rel="stylesheet" href="/web/vendor/puppertino/puppertino-mobile.min.css" />
+  <link rel="stylesheet" href="/web/css/tokens.css" />
+  <link rel="stylesheet" href="/web/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app-nav"></div>
+    <div class="app-main">
+      <main class="main-container">
+        <!-- Main Chart + Watchlist Snapshot -->
+        <section class="stack-col section-gap">
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Benchmark ETF Trend (<span id="dash-chart-symbol" class="mono">VOO</span>)</h2>
+              <div class="chart-controls">
+                <div class="p-select">
+                  <select id="dash-symbol-select" aria-label="Benchmark ETF">
+                    <option value="VOO" selected>VOO — Vanguard S&amp;P 500 ETF</option>
+                    <option value="QQQ">QQQ — Invesco Nasdaq 100 ETF</option>
+                    <option value="SPY">SPY — SPDR S&amp;P 500 ETF</option>
+                    <option value="ACWI">ACWI — iShares MSCI ACWI ETF</option>
+                    <option value="VT">VT — Vanguard Total World Stock ETF</option>
+                  </select>
+                </div>
+                <a id="dash-issuer-link" class="btn btn-sm p-button p-button-glass p-button-touch-small" href="/web/pages/issuer.html?symbol=VOO&amp;period=6mo">Full Issuer View</a>
+              </div>
+            </div>
+            <div class="chart-toolbar-row">
+              <div id="dash-chart-type-tabs" class="tabs tabs-compact" role="tablist" aria-label="Chart Type">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-chart-type="line">Line</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-chart-type="candlestick">Candlestick</button>
+              </div>
+              <div id="dash-period-tabs" class="tabs tabs-compact" role="tablist" aria-label="Timeline">
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="1mo">1M</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="3mo">3M</button>
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-period="6mo">6M</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="ytd">YTD</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="1y">1Y</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-period="3y">3Y</button>
+              </div>
+            </div>
+            <div id="dash-trend-summary" class="chart-trend-summary"></div>
+            <div id="dash-chart-legend" class="chart-legend-row" aria-label="Chart legend"></div>
+            <div id="dash-chart" class="chart-box" style="height: 320px;"></div>
+          </div>
+
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Watchlist Snapshot</h2>
+              <div class="chart-controls">
+                <div class="p-select">
+                  <select id="dash-watchlist-select" aria-label="Watchlist group"></select>
+                </div>
+              </div>
+            </div>
+            <div id="dash-watchlist-body">
+              <div class="empty-state">Loading watchlists...</div>
+            </div>
+          </div>
+
+          <div id="dash-macro-card" class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">US Macro &amp; Treasury Yield Curve</h2>
+              <span id="dash-macro-badge" class="badge badge-neutral">FRED + Yahoo</span>
+            </div>
+            <div id="dash-macro-kpis" class="kpi-grid">
+              <div class="kpi-tile p-glass-md"><div class="kpi-label">Macro Backdrop</div><div class="kpi-value">...</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Isolated Portfolios (NEVER mixed or summed) -->
+        <section class="grid grid-2 section-gap">
+          <div class="card card-paper p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Paper Trading — $100/mo Virtual DCA</h2>
+              <span class="badge badge-paper">Virtual · $0 Start</span>
+            </div>
+            <div id="dash-paper-summary">
+              <div class="empty-state">Loading virtual DCA summary...</div>
+            </div>
+            <div class="card-actions-row">
+              <a class="btn btn-sm p-button p-button-glass p-button-touch-small" href="/web/pages/paper-dca.html">Open Paper DCA Ledger</a>
+            </div>
+          </div>
+
+          <div class="card card-real p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Real Portfolio Tracker</h2>
+              <span class="badge badge-real">Real Holdings</span>
+            </div>
+            <div id="dash-real-summary">
+              <div class="empty-state">Loading real portfolio summary...</div>
+            </div>
+            <div class="card-actions-row">
+              <a class="btn btn-sm p-button p-button-glass p-button-touch-small" href="/web/pages/real-portfolio.html">Open Real Portfolio View</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Latest Research & Backtest Highlights -->
+        <section class="grid grid-2">
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Latest Cited AI Research</h2>
+              <a class="btn btn-sm p-button p-button-glass p-button-touch-small" href="/web/pages/research.html">All Reports</a>
+            </div>
+            <div id="dash-research-list">
+              <div class="empty-state">Loading research reports...</div>
+            </div>
+          </div>
+
+          <div class="card p-glass-md">
+            <div class="card-header">
+              <h2 class="card-title">Latest Backtest &amp; Validation Runs</h2>
+              <a class="btn btn-sm p-button p-button-glass p-button-touch-small" href="/web/pages/backtests.html">All Backtests</a>
+            </div>
+            <div id="dash-backtest-list">
+              <div class="empty-state">Loading backtest runs...</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/web/vendor/charts.js"></script>
+  <script type="module" src="/web/js/pages/dashboard.js"></script>
+</body>
+</html>

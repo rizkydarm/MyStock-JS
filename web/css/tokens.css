@@ -1,0 +1,385 @@
+/* ==========================================================================
+ * MyStockApp Design System — iPadOS 26 + Puppertino 2.0.0 Liquid Glass Tokens
+ * Layer 1: Primitives -> Layer 2: Semantic (Light default + [data-theme="dark"])
+ * -> Layer 3: Component & Glass Surface Tokens
+ *
+ * Syncs with self-hosted Puppertino 2.0.0 mobile CSS bundle ([data-p-theme="darkmode"]).
+ * - Unified Liquid Glass surfaces across sidebar, mobile menu pill, cards, KPI
+ *   tiles, buttons, sheets, modals, drawers, and floating toasts.
+ * - Strictly ZERO colour gradients on surfaces or charts.
+ * - Neutral Apple dark palette (#000000 canvas, #1c1c1e sidebar/cards, #2c2c2e
+ *   subtle/inputs) so sidebar and cards share identical neutral contrast.
+ * - Full prefers-reduced-motion, prefers-reduced-transparency, and
+ *   prefers-contrast fallbacks.
+ * ========================================================================== */
+
+/* --------------------------------------------------------------------------
+ * LAYER 1: PRIMITIVE TOKENS (iPadOS 26 System Palette & Geometry)
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Neutrals — iPadOS System Grays */
+  --gray-0: #ffffff;
+  --gray-25: #f9f9fb;
+  --gray-50: #f2f2f7;
+  --gray-100: #e5e5ea;
+  --gray-200: #d1d1d6;
+  --gray-300: #c7c7cc;
+  --gray-400: #8e8e93;
+  --gray-500: #636366;
+  --gray-600: #48484a;
+  --gray-700: #3a3a3c;
+  --gray-800: #2c2c2e;
+  --gray-900: #1c1c1e;
+  --gray-950: #0c0c0e;
+
+  /* iPadOS System Blue (AA-safe text & control accents) */
+  --blue-50: #eaf3ff;
+  --blue-200: #b8d8ff;
+  --blue-400: #409cff;
+  --blue-600: #007aff;
+  --blue-700: #0062cc;
+  --blue-800: #004ea3;
+  --blue-950: #0b2240;
+
+  /* iPadOS System Green (Positive) */
+  --green-50: #ecf9f0;
+  --green-200: #b3e6c3;
+  --green-400: #30d158;
+  --green-700: #1b7a37;
+  --green-950: #082914;
+
+  /* iPadOS System Red (Negative) */
+  --red-50: #fff0f0;
+  --red-200: #ffc5c2;
+  --red-400: #ff5a52;
+  --red-700: #c41e16;
+  --red-950: #3d0d0b;
+
+  /* Paper Virtual DCA — iPadOS System Teal/Cyan */
+  --cyan-50: #eaf8fb;
+  --cyan-200: #aae2ee;
+  --cyan-400: #40c8e0;
+  --cyan-700: #007185;
+  --cyan-950: #072933;
+
+  /* Real Portfolio Tracker & Warnings — iPadOS System Amber/Orange */
+  --amber-50: #fff7eb;
+  --amber-200: #fed9a5;
+  --amber-400: #ff9f0a;
+  --amber-700: #a84d00;
+  --amber-950: #381d04;
+
+  /* Secondary Series — iPadOS System Indigo/Purple */
+  --violet-400: #bf5af2;
+  --violet-600: #7d3cc9;
+
+  /* Typography — System SF Pro / Optical Sizing + SF Mono Tabular */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Size-Specific Optical Tracking (WWDC UI Typography) */
+  --tracking-display: -0.026em;
+  --tracking-title: -0.018em;
+  --tracking-body: 0em;
+  --tracking-caption: 0.01em;
+  --tracking-caps: 0.06em;
+
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-base: 13.5px;
+  --text-md: 14.5px;
+  --text-lg: 17px;
+  --text-xl: 24px;
+  --text-kpi: 20px;
+
+  /* Spacing Scale (4pt / 8pt iPadOS Rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* iPadOS 26 Continuous Soft Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* iPadOS Floating Sidebar & Shell Dimensions */
+  --sidebar-inset: 12px;
+  --sidebar-w: 248px;
+  --sidebar-collapsed-w: 68px;
+  --mobile-bar-h: 56px;
+  --content-max-w: 1440px;
+
+  /* Fluid Interface Motion Curves (CSS fallback for JS spring engine) */
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --transition-fast: 140ms var(--ease-press);
+  --transition-ui: 240ms var(--ease-spring-snappy);
+  --transition-sheet: 360ms var(--ease-spring-sheet);
+}
+
+/* --------------------------------------------------------------------------
+ * LAYER 2: SEMANTIC TOKENS (iPadOS 26 Light Grouped Default)
+ * -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Grouped Apple Light Palette + Puppertino Sync */
+  --bg-canvas: var(--p-bg-grouped-primary, #f2f2f7);
+  --bg-sidebar-opaque: #ffffff;
+  --bg-sidebar: var(--bg-sidebar-opaque);
+  --bg-surface: var(--p-bg-grouped-secondary, #ffffff);
+  --bg-subtle: rgba(118, 118, 128, 0.08);
+  --bg-hover: rgba(60, 60, 67, 0.06);
+  --bg-active: rgba(0, 122, 255, 0.13);
+  --bg-input: rgba(255, 255, 255, 0.80);
+  --bg-backdrop: rgba(15, 23, 42, 0.34);
+
+  /* Unified Liquid Glass Surfaces (Puppertino 2.0.0 Light) */
+  --p-glass-sm: rgba(255, 255, 255, 0.74);
+  --p-glass-md: rgba(255, 255, 255, 0.80);
+  --p-glass-lg: rgba(255, 255, 255, 0.82);
+  --p-glass-tint: rgba(242, 242, 247, 0.74);
+  --p-glass-edge: 0 0 0 0.5px rgba(60, 60, 67, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.78), inset 0 -1px 0 rgba(60, 60, 67, 0.06);
+  --p-button-glass-label: var(--gray-900);
+  --p-button-glass-red-label: var(--red-700);
+  --p-button-glass-opaque: #ffffff;
+  --p-field-bg: rgba(255, 255, 255, 0.84);
+  --p-field-text: var(--gray-900);
+  --p-field-placeholder: var(--gray-500);
+  --p-field-ring: rgba(60, 60, 67, 0.22);
+  --p-popup-bg: rgba(118, 118, 128, 0.12);
+  --p-popup-bg-active: rgba(118, 118, 128, 0.22);
+  --p-field-touch-fill: rgba(118, 118, 128, 0.12);
+  --p-field-touch-text: var(--gray-900);
+
+  --glass-sidebar-bg: rgba(255, 255, 255, 0.78);
+  --glass-card-bg: rgba(255, 255, 255, 0.80);
+  --glass-topbar-bg: rgba(255, 255, 255, 0.84);
+  --glass-sheet-bg: rgba(255, 255, 255, 0.88);
+  --glass-toast-bg: rgba(255, 255, 255, 0.88);
+  --glass-rim: var(--p-glass-edge);
+  --glass-border: rgba(60, 60, 67, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0.78);
+  --glass-shadow-sidebar: 0 10px 30px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --glass-shadow-sheet: 0 22px 54px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.06);
+  --glass-shadow-toast: 0 10px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  /* Separators & Hairlines */
+  --border-subtle: rgba(60, 60, 67, 0.12);
+  --border-default: rgba(60, 60, 67, 0.20);
+  --border-strong: rgba(60, 60, 67, 0.34);
+
+  /* Text Hierarchy (AA/AAA Contrast) */
+  --text-primary: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-500);
+  --text-inverse: var(--gray-0);
+
+  /* Accents & Semantic Signals */
+  --accent-primary: var(--blue-700);
+  --accent-primary-hover: var(--blue-800);
+  --accent-primary-bg: var(--blue-50);
+  --accent-primary-border: var(--blue-200);
+
+  --color-pos: var(--green-700);
+  --color-pos-bg: var(--green-50);
+  --color-pos-border: var(--green-200);
+
+  --color-neg: var(--red-700);
+  --color-neg-bg: var(--red-50);
+  --color-neg-border: var(--red-200);
+
+  --color-warn: var(--amber-700);
+  --color-warn-bg: var(--amber-50);
+  --color-warn-border: var(--amber-200);
+
+  /* Strict Ledger Isolation Colors */
+  --color-paper: var(--cyan-700);
+  --color-paper-bg: var(--cyan-50);
+  --color-paper-border: var(--cyan-200);
+
+  --color-real: var(--amber-700);
+  --color-real-bg: var(--amber-50);
+  --color-real-border: var(--amber-200);
+
+  /* Chart Semantic Tokens (Light — Opaque) */
+  --chart-bg: #ffffff;
+  --chart-grid: #e5e5ea;
+  --chart-axis: #636366;
+  --chart-legend: #3a3a3c;
+  --chart-crosshair: #8e8e93;
+  --chart-tooltip-bg: #1c1c1e;
+  --chart-tooltip-text: #f2f2f7;
+  --chart-tooltip-border: #3a3a3c;
+  --chart-up: #1b7a37;
+  --chart-down: #c41e16;
+  --chart-vol-up: rgba(27, 122, 55, 0.26);
+  --chart-vol-down: rgba(196, 30, 22, 0.26);
+  --chart-sma20: #0062cc;
+  --chart-sma50: #a84d00;
+  --chart-sma200: #7d3cc9;
+  --chart-bb: #8e8e93;
+  --chart-bb-fill: rgba(0, 98, 204, 0.06);
+  --chart-s1: #0062cc;
+  --chart-s2: #1b7a37;
+  --chart-s3: #a84d00;
+  --chart-s4: #7d3cc9;
+  --chart-s5: #007185;
+  --chart-s6: #c41e16;
+  --chart-bar-track: #e5e5ea;
+  --chart-ref-line: #d97706;
+}
+
+/* --------------------------------------------------------------------------
+ * iPadOS 26 Dark Appearance — Unified Apple/Puppertino Neutral Charcoal
+ * (Canvas #000000; Sidebar, Cards, Modals share #1c1c1e / #2c2c2e neutral family)
+ * -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Unified Puppertino 2.0.0 Dark Overrides */
+  --p-bg-primary: #000000;
+  --p-bg-grouped-primary: #000000;
+  --p-bg-secondary: #1c1c1e;
+  --p-bg-grouped-secondary: #1c1c1e;
+  --p-bg-tertiary: #2c2c2e;
+  --p-bg-grouped-tertiary: #2c2c2e;
+  --p-glass-sm: rgba(44, 44, 46, 0.72);
+  --p-glass-md: rgba(28, 28, 30, 0.88);
+  --p-glass-lg: rgba(28, 28, 30, 0.88);
+  --p-glass-tint: rgba(44, 44, 46, 0.68);
+  --p-glass-tint-large: rgba(28, 28, 30, 0.90);
+  --p-glass-edge: 0 0 0 0.5px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --p-glass-rim: var(--p-glass-edge);
+  --p-button-glass-label: #f5f5f7;
+  --p-button-glass-red-label: #ff6961;
+  --p-button-glass-opaque: #2c2c2e;
+  --p-field-bg: rgba(44, 44, 46, 0.82);
+  --p-field-text: #f5f5f7;
+  --p-field-placeholder: #8e8e93;
+  --p-field-ring: rgba(255, 255, 255, 0.16);
+  --p-popup-bg: rgba(44, 44, 46, 0.85);
+  --p-popup-bg-active: rgba(58, 58, 60, 0.95);
+  --p-field-touch-fill: rgba(44, 44, 46, 0.85);
+  --p-field-touch-text: #f5f5f7;
+
+  /* Content & Glass Surfaces — Pure Neutral Charcoal Family */
+  --bg-canvas: var(--p-bg-grouped-primary, #000000);
+  --bg-sidebar-opaque: #1c1c1e;
+  --bg-sidebar: var(--bg-sidebar-opaque);
+  --bg-surface: var(--p-bg-grouped-secondary, #1c1c1e);
+  --bg-subtle: var(--p-bg-grouped-tertiary, #2c2c2e);
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-active: rgba(0, 145, 255, 0.20);
+  --bg-input: rgba(44, 44, 46, 0.78);
+  --bg-backdrop: rgba(0, 0, 0, 0.60);
+
+  /* Unified Liquid Glass Materials (Sidebar & Card share #1c1c1e base) */
+  --glass-sidebar-bg: rgba(28, 28, 30, 0.84);
+  --glass-card-bg: rgba(28, 28, 30, 0.88);
+  --glass-topbar-bg: rgba(28, 28, 30, 0.84);
+  --glass-sheet-bg: rgba(34, 34, 36, 0.90);
+  --glass-toast-bg: rgba(34, 34, 36, 0.90);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-shadow-sidebar: 0 14px 36px rgba(0, 0, 0, 0.50), 0 1px 2px rgba(0, 0, 0, 0.32);
+  --glass-shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.64), 0 1px 4px rgba(0, 0, 0, 0.40);
+  --glass-shadow-toast: 0 12px 32px rgba(0, 0, 0, 0.54);
+
+  /* Separators & Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-default: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  /* Text Hierarchy (AA/AAA Contrast on #1c1c1e) */
+  --text-primary: #f5f5f7;
+  --text-secondary: #d1d1d6;
+  --text-muted: #98989f;
+  --text-inverse: #000000;
+
+  /* Accents & Semantic Signals */
+  --accent-primary: var(--p-sys-blue, #0091ff);
+  --accent-primary-hover: #38a8ff;
+  --accent-primary-bg: rgba(0, 145, 255, 0.18);
+  --accent-primary-border: rgba(64, 156, 255, 0.36);
+
+  --color-pos: #30d158;
+  --color-pos-bg: rgba(48, 209, 88, 0.14);
+  --color-pos-border: rgba(48, 209, 88, 0.34);
+
+  --color-neg: #ff6961;
+  --color-neg-bg: rgba(255, 69, 58, 0.15);
+  --color-neg-border: rgba(255, 105, 97, 0.34);
+
+  --color-warn: #ffd60a;
+  --color-warn-bg: rgba(255, 159, 10, 0.15);
+  --color-warn-border: rgba(255, 159, 10, 0.34);
+
+  --color-paper: #40c8e0;
+  --color-paper-bg: rgba(64, 200, 224, 0.15);
+  --color-paper-border: rgba(64, 200, 224, 0.34);
+
+  --color-real: #ff9f0a;
+  --color-real-bg: rgba(255, 159, 10, 0.15);
+  --color-real-border: rgba(255, 159, 10, 0.34);
+
+  /* Chart Semantic Tokens (Dark — Neutral Charcoal) */
+  --chart-bg: #1c1c1e;
+  --chart-grid: #2c2c2e;
+  --chart-axis: #98989f;
+  --chart-legend: #d1d1d6;
+  --chart-crosshair: #636366;
+  --chart-tooltip-bg: #141414;
+  --chart-tooltip-text: #f5f5f7;
+  --chart-tooltip-border: #3a3a3c;
+  --chart-up: #30d158;
+  --chart-down: #ff6961;
+  --chart-vol-up: rgba(48, 209, 88, 0.28);
+  --chart-vol-down: rgba(255, 105, 97, 0.28);
+  --chart-sma20: #409cff;
+  --chart-sma50: #ff9f0a;
+  --chart-sma200: #bf5af2;
+  --chart-bb: #636366;
+  --chart-bb-fill: rgba(64, 156, 255, 0.09);
+  --chart-s1: #409cff;
+  --chart-s2: #30d158;
+  --chart-s3: #ff9f0a;
+  --chart-s4: #bf5af2;
+  --chart-s5: #40c8e0;
+  --chart-s6: #ff6961;
+  --chart-bar-track: #2c2c2e;
+  --chart-ref-line: #ff9f0a;
+}
+
+/* --------------------------------------------------------------------------
+ * LAYER 3: COMPONENT TOKENS
+ * -------------------------------------------------------------------------- */
+:root {
+  /* Liquid Glass Cards & KPI Tiles */
+  --card-bg: var(--glass-card-bg);
+  --card-border: var(--glass-border);
+  --card-radius: var(--radius-md);
+  --card-pad: var(--space-4);
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.03);
+
+  --table-head-bg: var(--bg-subtle);
+  --table-row-hover: var(--bg-hover);
+  --table-border: var(--border-subtle);
+
+  --btn-height: 36px;
+  --btn-height-sm: 30px;
+  --input-height: 36px;
+  --nav-item-h: 38px;
+}
+
+[data-theme="dark"] {
+  --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.24);
+}

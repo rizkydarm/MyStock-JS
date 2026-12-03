@@ -1,0 +1,8 @@
+SKIP  TradingAgents (already complete,  20M)
+CLONE Fincept-Corporation/FinceptTerminal (attempt 1)
+Cloning into 'FinceptTerminal'...
+OK    FinceptTerminal (914M)
+CLONE stefan-jansen/machine-learning-for-trading (attempt 1)
+Cloning into 'machine-learning-for-trading'...
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
