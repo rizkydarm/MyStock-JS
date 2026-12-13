@@ -29,15 +29,14 @@
 2. **US Stocks & ETFs Only (D1):** Universe is strictly US equities and ETFs (e.g., `AAPL`, `MSFT`, `NVDA`, `SPY`, `QQQ`, `VOO`) priced in `USD`. No IDX/Indonesian stocks, crypto, leverage, futures, short selling, or options in v1.
 3. **Approved Data Providers (D4 + P1+ Decision `2026-12-02`):** `yfinance` / Yahoo Finance chart API is the sole v1 market/ETF/news price provider (free, no key). **FRED** (public CSV + optional `MYSTOCK_FRED_API_KEY`) and **SEC EDGAR** (`data.sec.gov` with `MYSTOCK_SEC_USER_AGENT`) are explicitly approved (`P1+`) for official US macro series and 10-K/10-Q/8-K/XBRL filings. Never add FMP, Polygon, Tiingo, Alpaca, or Tauric.
 4. **No BYOK & No Direct LLM API Calls (D5):** The user runs AI agents inside their own harness (`agy`, Claude, OpenCode). MyStockApp MUST hold zero LLM keys and make zero direct LLM API calls (no OpenAI/Anthropic/Gemini/OpenRouter SDK requests in app code). Ask the user first before ever introducing an in-app LLM call.
-5. **No `rea` (D6):** `rea` was deleted on 2026-11-27 and is not needed. Never reinstall or invoke it.
-6. **Language Rule (D7):** All documentation (`AGENTS.md`, `STRUCTURE.md`, `README.md`s), code identifiers, and web UI text MUST be in **English**. All direct chat/interaction with the user MUST be in **Bahasa Indonesia**.
-7. **No Live Trading or Broker Connection (D2):** v1 has zero live order execution and zero broker API integrations.
-8. **Easy Tech Stack (Locked):**
+5. **Language Rule (D7):** All documentation (`AGENTS.md`, `STRUCTURE.md`, `README.md`s), code identifiers, and web UI text MUST be in **English**. All direct chat/interaction with the user MUST be in **Bahasa Indonesia**.
+6. **No Live Trading or Broker Connection (D2):** v1 has zero live order execution and zero broker API integrations.
+7. **Easy Tech Stack (Locked):**
    - **Python** for all analysis, indicators, valuation/risk compute, backtesting, ML, paper/real ledgers, agent tools, and the HTTP API.
    - **Vanilla HTML, CSS, and JavaScript** for `web/` — multi-page static UI with **no frontend framework** (no React/Next.js/Vue) and **no Node/npm build step**. Optional standalone browser chart scripts live in `web/vendor/`.
    - **Local-first storage (`data/`):** Isolated SQLite databases (`data/db/`), Yahoo OHLCV Parquet files (`data/parquet/`), local TTL cache (`data/cache/`), and artifacts (`data/artifacts/`). No PostgreSQL, Redis, or Docker daemon required in v1.
    - **GPU training (`P1`):** Offload to Google Colab via `colab-cli`; never assume a local GPU.
-9. **Clean-Room & Licensing Discipline (`docs/06`):** Imitate ideas, patterns, and formulas only — **never copy code** from AGPL-3.0 (`FinceptTerminal`) or GPL-3.0 (`freqtrade`). Preserve copyright/attribution notices if adapting MIT (`FinRL`, `machine-learning-for-trading`) or Apache-2.0 (`TradingAgents`, `FinRL-Trading`, noting `examples/README.md` MIT conflict). Never use external brand names or logos (`FinRL`, `Fincept`, `TradingAgents`, `freqtrade`). Third-party Python packages are allowed only if they execute locally/offline without sending user data to external servers.
+8. **Clean-Room & Licensing Discipline (`docs/06`):** Imitate ideas, patterns, and formulas only — **never copy code** from AGPL-3.0 (`FinceptTerminal`) or GPL-3.0 (`freqtrade`). Preserve copyright/attribution notices if adapting MIT (`FinRL`, `machine-learning-for-trading`) or Apache-2.0 (`TradingAgents`, `FinRL-Trading`, noting `examples/README.md` MIT conflict). Never use external brand names or logos (`FinRL`, `Fincept`, `TradingAgents`, `freqtrade`). Third-party Python packages are allowed only if they execute locally/offline without sending user data to external servers.
 
 ---
 
